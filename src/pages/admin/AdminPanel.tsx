@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { AdminAssistant } from "@/components/AdminAssistant";
+import { BOOKING_COMMISSION_PERCENT } from "@/lib/wallet";
 
 const OWNER_EMAIL = "elseadyosef56@gmail.com";
 
@@ -290,7 +291,7 @@ const AdminPanel = () => {
 
           {/* Wallets */}
           <TabsContent value="wallets" className="mt-4 space-y-3">
-            <p className="text-xs text-white/50 mb-2">شحن محافظ المنشآت — عند كل حجز تُخصم 5% تلقائياً.</p>
+            <p className="text-xs text-muted-foreground mb-2">شحن محافظ المنشآت — عند كل حجز تُخصم {BOOKING_COMMISSION_PERCENT}% تلقائياً.</p>
             {businesses.map(b => {
               const w = wallets.find(x => x.business_id === b.id);
               const bal = Number(w?.balance ?? 0);

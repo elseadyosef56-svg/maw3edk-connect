@@ -29,6 +29,20 @@
       "when": 1795829681873,
       "tag": "0003_approve_wallet_topup_atomically",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796270172304,
+      "tag": "0004_booking_commission_three_percent",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796270503117,
+      "tag": "0005_public_booking_busy_times",
+      "breakpoints": true
     }
   ]
 }

@@ -34,6 +34,7 @@ export type Database = {
           status: Database["public"]["Enums"]["booking_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -122,6 +123,7 @@ export type Database = {
           whatsapp_number: string | null
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           bank_info?: string | null
@@ -188,6 +190,7 @@ export type Database = {
           user_id: string | null
           working_hours: Json | null
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -236,6 +239,7 @@ export type Database = {
           reference: string | null
           status: Database["public"]["Enums"]["payment_status"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -278,6 +282,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -320,6 +325,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -361,6 +367,7 @@ export type Database = {
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -405,6 +412,7 @@ export type Database = {
           start_date: string
           status: Database["public"]["Enums"]["subscription_status"]
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -441,6 +449,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id?: string | null
           created_at?: string
@@ -476,6 +485,7 @@ export type Database = {
           reference: string | null
           type: Database["public"]["Enums"]["wallet_tx_type"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           balance_after: number
@@ -506,6 +516,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           business_id: string
@@ -529,6 +540,19 @@ export type Database = {
     Functions: {
       approve_wallet_topup: { Args: { _request_id: string }; Returns: number }
       business_accepts_proofs: { Args: { _id: string }; Returns: boolean }
+      get_booking_busy_times: {
+        Args: {
+          _business_id: string
+          _employee_id: string
+          _from: string
+          _to: string
+        }
+        Returns: {
+          employee_id: string
+          end_time: string
+          start_time: string
+        }[]
+      }
       get_employee_id_for_user: { Args: { _user_id: string }; Returns: string }
       get_public_business: {
         Args: { _slug: string }

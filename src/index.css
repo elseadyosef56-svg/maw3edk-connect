@@ -299,3 +299,25 @@ html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Premium public booking: an unframed 3D seal and quiet editorial steps. */
+:root { --booking-surface: 158 28% 96%; --booking-ink: 165 70% 16%; }
+.dark { --booking-surface: 165 25% 12%; --booking-ink: 158 25% 94%; }
+.booking-page { background-image: none; }
+.booking-showcase { background: hsl(var(--booking-surface)); color: hsl(var(--booking-ink)); }
+.booking-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.08; }
+.booking-sculpture { position: absolute; inset: 0; }
+.booking-sculpture canvas { display: block; width: 100%; height: 100%; }
+.booking-header-content { min-height: 360px; display: flex; align-items: center; pointer-events: none; }
+.booking-header-copy { width: 52%; padding-block: 40px; pointer-events: auto; }
+.booking-service, .booking-person { border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--card)); box-shadow: var(--shadow-soft); transition: border-color 180ms, box-shadow 180ms; }
+.booking-service:hover, .booking-person:hover { border-color: hsl(var(--primary)); background: hsl(var(--card)); box-shadow: var(--shadow-glow); }
+.booking-person { padding: 20px 12px; }
+.booking-summary > div > span:last-child { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.booking-step { scroll-margin-top: 24px; }
+@media (max-width: 639px) {
+  .booking-header-content { min-height: 400px; align-items: flex-end; }
+  .booking-header-copy { width: 100%; padding-top: 185px; padding-bottom: 28px; }
+  .booking-header-copy h1 { font-size: 28px; }
+  .booking-summary > div { flex-wrap: wrap; }
+}

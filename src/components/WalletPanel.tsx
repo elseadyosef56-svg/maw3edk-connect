@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SUPPORT_WHATSAPP } from "@/lib/support";
-import { validTopupAmount } from "@/lib/wallet";
+import { BOOKING_COMMISSION_PERCENT, validTopupAmount } from "@/lib/wallet";
 
 export interface WalletTransaction {
   id: string; type: string; amount: number; balance_after: number; reference: string | null; created_at: string;
@@ -23,7 +23,7 @@ export function WalletPanel({ balance, transactions, pendingCount, loading, subm
     if (await onSubmit(Number(amount), reference)) setReference("");
   };
   return <section className="border-y border-border py-7 sm:py-9 space-y-7" aria-labelledby="wallet-heading">
-    <div className="flex items-center gap-3"><Wallet className="w-6 h-6 text-primary" /><h2 id="wallet-heading" className="font-display text-xl font-bold">محفظة شغلك</h2><span className="mr-auto text-xs text-muted-foreground">عمولة الحجوزات 5%</span></div>
+    <div className="flex flex-wrap items-center gap-3"><Wallet className="w-6 h-6 text-primary" /><h2 id="wallet-heading" className="font-display text-xl font-bold">محفظة شغلك</h2><span className="mr-auto text-xs text-muted-foreground">عمولة الحجوزات {BOOKING_COMMISSION_PERCENT}%</span></div>
     <div className="grid lg:grid-cols-[1fr_1.1fr] gap-6 sm:gap-8">
       <div className="wallet-balance-panel rounded-lg p-6 sm:p-8 min-w-0 flex flex-col justify-between gap-7">
         <div><p className="text-sm opacity-80 mb-3">الرصيد المتاح</p><p className="text-4xl font-display font-bold tabular-nums break-words">{loading ? "—" : money(balance)} <span className="text-base font-normal">د.ل</span></p></div>
