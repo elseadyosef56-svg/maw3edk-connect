@@ -1,4 +1,5 @@
 # Requested updates
+- [x] Personalize public booking visuals by activity; verify the 3D scenes and mobile/desktop booking steps.
 - [ ] Update Basic / Pro / Premium prices to 75 / 110 / 200 LYD with shared marketing names.
 - [ ] Improve wallet balance, top-up requests and transaction history; distinguish top-ups from subscriptions during approval.
 - [ ] Display platform transfers via Al Wahda Bank, beneficiary Yosef Elsead; request account details through WhatsApp.

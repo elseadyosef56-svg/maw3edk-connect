@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Loader2, Phone, Clock, Check, Calendar as CalendarIcon, ArrowRight,
   Sparkles, MessageCircle, MapPin, Instagram, Star, Shield, Award,
-  Banknote, Wallet, Upload, ChevronLeft
+  Banknote, Wallet, Upload, ChevronLeft, Stethoscope, CakeSlice, Scissors, Building2, Hotel, Flower2, Gem, CalendarCheck
 } from "lucide-react";
 import { toast } from "sonner";
 import { addDays, addMinutes, format, isAfter, isBefore, startOfDay } from "date-fns";
@@ -89,6 +89,7 @@ const PublicBooking = () => {
   const [whatsappLink, setWhatsappLink] = useState<string>("");
 
   const cfg = useMemo(() => getCategoryConfig(biz?.category), [biz?.category]);
+  const ActivityIcon = ({ clinic: Stethoscope, home_bakery: CakeSlice, barbershop: Scissors, salon: Scissors, beauty_center: Gem, spa: Flower2, company: Building2, resort: Hotel } as Record<string, typeof Stethoscope>)[biz?.category || ""] || CalendarCheck;
 
   useEffect(() => {
     if (!slug) return;
@@ -237,7 +238,7 @@ const PublicBooking = () => {
 
   if (success !== null && slot) {
     return (
-      <div className="min-h-screen grid place-items-center p-4 bg-gradient-mesh">
+      <div data-booking-category={biz.category || "service"} className="booking-page min-h-screen grid place-items-center p-4 bg-background">
         <div className="glass-strong rounded-3xl p-6 sm:p-8 max-w-md w-full text-center animate-slide-up">
           <div className="relative inline-block mb-5">
             <div className="relative w-20 h-20 rounded-full bg-gradient-primary grid place-items-center mx-auto shadow-glow">
@@ -279,20 +280,20 @@ const PublicBooking = () => {
   }
 
   return (
-    <div className="booking-page min-h-screen pb-12 bg-background">
+    <div data-booking-category={biz.category || "service"} className="booking-page min-h-screen pb-12 bg-background">
       <header className="booking-showcase relative overflow-hidden">
-        {biz.cover_url && <img src={biz.cover_url} alt="" className="booking-cover" decoding="async" />}
-        <Suspense fallback={null}><BookingSculpture /></Suspense>
+        <div className="booking-scene-fallback" aria-hidden="true"><ActivityIcon strokeWidth={0.75} /></div>
+        <Suspense fallback={null}><BookingSculpture category={biz.category} /></Suspense>
         <div className="container max-w-5xl px-5 relative booking-header-content">
           <div className="booking-header-copy">
-            <div className="flex items-center gap-2 text-sm mb-4"><span className="libyan-flag" /><Link to="/" className="font-bold">موعدك</Link><span className="opacity-60">/</span><span>{cfg.bookingLabel}</span></div>
+            <div className="flex items-center gap-2 text-sm mb-6"><span className="libyan-flag" /><Link to="/" className="font-bold">موعدك</Link><span className="opacity-60">/</span><span>{cfg.bookingLabel}</span></div>
+            <div className="booking-category-label"><ActivityIcon className="w-4 h-4" /><span>{cfg.label}</span></div>
             <div className="flex items-center gap-3 mb-4">
               {biz.logo_url && <img src={biz.logo_url} alt="" className="w-14 h-14 rounded-lg object-cover border border-current/20" />}
               <h1 className="text-3xl sm:text-4xl font-display font-extrabold break-words">{biz.name}</h1>
             </div>
             {biz.description && <p className="text-sm sm:text-base opacity-85 leading-relaxed max-w-lg line-clamp-3">{biz.description}</p>}
             <div className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-xs sm:text-sm opacity-90">
-              <span className="inline-flex items-center gap-1.5"><Sparkles className="w-4 h-4" />{cfg.label}</span>
               {biz.address && <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4 shrink-0" />{biz.address}</span>}
               {biz.phone && <a href={`tel:${biz.phone}`} className="inline-flex items-center gap-1.5" dir="ltr"><Phone className="w-4 h-4" />{biz.phone}</a>}
               {biz.instagram && <a href={`https://instagram.com/${biz.instagram}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5"><Instagram className="w-4 h-4" />{biz.instagram}</a>}
@@ -300,9 +301,10 @@ const PublicBooking = () => {
           </div>
         </div>
       </header>
+      {biz.cover_url && <figure className="booking-business-photo relative m-0"><img src={biz.cover_url} alt={biz.name} decoding="async" className="w-full h-full object-cover" /><figcaption className="booking-photo-caption"><span className="font-bold">{biz.name}</span>{biz.address && <span className="text-xs">{biz.address}</span>}</figcaption></figure>}
       <main className="container max-w-4xl px-4 sm:px-6 pt-7 sm:pt-10 relative">
         <div className="flex items-center justify-between gap-3 mb-7 border-b border-border pb-5">
-          <div><p className="text-xs text-primary font-bold mb-1">{cfg.bookingLabel}</p><h2 className="font-display text-xl sm:text-2xl font-bold">اختيارك… على وقتك</h2></div>
+          <div><p className="text-xs text-primary font-bold mb-1">{biz.name}</p><h2 className="font-display text-xl sm:text-2xl font-bold">{biz.category === "home_bakery" ? "لمناسبتك… أحلى اختيار" : biz.category === "clinic" ? "موعدك… لراحة بالك" : biz.category === "resort" ? "إقامتك… تبدأ من هنا" : "اختيارك… على وقتك"}</h2></div>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground shrink-0"><Shield className="w-4 h-4 text-primary" />حجز آمن</span>
         </div>
         {promos.length > 0 && (
@@ -314,7 +316,7 @@ const PublicBooking = () => {
         )}
 
         {/* Stepper */}
-        <div className="mb-7 px-1">
+        <div className="booking-progress mb-7 px-1">
           <div className="grid grid-cols-4 gap-2" aria-label="مراحل الحجز">
             {[
               { n: 1, label: cfg.servicesLabel.split(" ")[0] },
@@ -343,6 +345,12 @@ const PublicBooking = () => {
           </div>
         </div>
 
+        {step > 1 && service && <div className="booking-selection flex items-center gap-3 mb-4 py-3 border-b border-border">
+          {service.image_url ? <img src={service.image_url} alt="" className="w-12 h-12 rounded-lg object-cover shrink-0" /> : <ActivityIcon className="w-8 h-8 text-primary shrink-0" />}
+          <div className="flex-1 min-w-0"><p className="text-sm font-bold">{service.name}</p><p className="text-xs text-muted-foreground">{employee?.name || cfg.bookingLabel}{slot && ` · ${format(slot, "d MMM، HH:mm", { locale: ar })}`}</p></div>
+          <span className="text-sm font-bold text-primary shrink-0">{service.price} د.ل</span>
+        </div>}
+
         {/* Step 1: Service */}
         {step === 1 && (
           <div className="booking-step py-3 sm:py-5 animate-slide-up">
@@ -360,7 +368,7 @@ const PublicBooking = () => {
                     onClick={() => { setService(s); setEmployee(null); setSlot(null); setStep(2); }}
                     className={`booking-service text-right h-auto block w-full whitespace-normal overflow-hidden p-0 ${service?.id === s.id ? "selected" : ""}`}
                   >
-                    {s.image_url && <img src={s.image_url} alt={s.name} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover" />}
+                    {s.image_url ? <img src={s.image_url} alt={s.name} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover" /> : <div className="booking-service-art" aria-hidden="true"><ActivityIcon strokeWidth={1} /><span>{String(services.indexOf(s) + 1).padStart(2, "0")}</span></div>}
                     <div className="p-4 sm:p-5">
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <h3 className="font-bold text-sm sm:text-base flex-1 min-w-0">{s.name}</h3>
