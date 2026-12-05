@@ -10,3 +10,9 @@
 - [x] Refine public booking steps, summary and payment layout for phone and desktop.
 - [x] Add a lightweight interactive 3D booking display with graceful fallback; verify rendering and the booking flow.
 - [x] Repair anonymous confirmation and load only non-private busy times; verify a real temporary booking and its wallet charge.
+# Discovery and automated booking experience
+- [ ] Downloadable Arabic PDF appointment pass with QR, directions and honest payment details.
+- [ ] Opt-in city discovery with owner-controlled verification badge.
+- [ ] Tenant-isolated waitlist with cancellation offers and secure acceptance.
+- [ ] WhatsApp confirmation, two-hour reminders and waitlist alerts; connect approved templates before sending.
+- [ ] Refine booking palettes and reduced-motion-aware transitions; verify flows.
