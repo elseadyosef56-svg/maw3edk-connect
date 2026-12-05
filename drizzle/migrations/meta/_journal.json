@@ -43,6 +43,13 @@
       "when": 1796270503117,
       "tag": "0005_public_booking_busy_times",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796461432178,
+      "tag": "0006_booking_discovery_waitlist_notifications",
+      "breakpoints": true
     }
   ]
 }
