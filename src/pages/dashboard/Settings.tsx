@@ -11,6 +11,7 @@ import { Loader2, Upload, Building2, Phone, MessageCircle, Clock, Image as Image
 import { toast } from "sonner";
 import { defaultHours, dayKeys, dayLabels, WorkingHours, categories, BusinessCategory } from "@/lib/business";
 import { LocationMap } from "@/components/LocationMap";
+import DiscoverySettings from "@/components/DiscoverySettings";
 
 const SettingsPage = () => {
   const { business, refresh } = useBusiness();
@@ -239,7 +240,7 @@ const SettingsPage = () => {
               className="h-12 text-base font-medium bg-background"
             />
             <p className="text-xs text-emerald-700 dark:text-emerald-400 leading-relaxed">
-              ✅ كل حجز جديد سيُرسل تلقائياً إلى هذا الرقم عبر واتساب فور إتمام الحجز من العميل.
+              يُستخدم هذا الرقم لمشاركة الحجز. لتلقي الرسائل الآلية فعّل التنبيهات أدناه؛ الإرسال مرتبط باعتماد واتساب.
               <br />استخدم رقمك الليبي بدون مفتاح الدولة (مثال: 0911234567).
             </p>
           </div>
@@ -289,6 +290,8 @@ const SettingsPage = () => {
           </div>
         </div>
       </div>
+
+      {business && <DiscoverySettings businessId={business.id} />}
 
       {/* Branding */}
       <div className="luxe-card rounded-3xl p-6 space-y-5">

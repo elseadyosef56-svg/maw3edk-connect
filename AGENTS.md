@@ -8,3 +8,7 @@
 - Public booking uses activity-scoped semantic palettes and a lazy-loaded, asset-free Three.js scene with capped pixel ratio and off-screen rendering suspension; activity models are illustrative, while uploaded business and service photos represent the real business.
 - Booking commission is deducted by the database trigger; the wallet module mirrors the percentage for display and unit tests, and rate changes must update both together.
 - Public booking inserts do not request a returned row; generate the QR token locally and query busy times through the narrow RPC, so anonymous booking works without exposing customer records.
+- Discovery is opt-in and exposes only a narrow public RPC; verification lives separately behind an admin-only RPC to prevent businesses self-verifying.
+- Waitlist signup and token-based acceptance use narrow RPCs; expiry advances FIFO offers and all booking paths share the employee lock to prevent double booking.
+- WhatsApp delivery uses a service-only outbox and managed scheduled function, approved templates and explicit consent; processing jobs are never blindly retried after an uncertain send.
+- Appointment PDFs are prepared client-side before the download click, preserve Arabic typography and carry honest unpaid/deposit details plus clickable QR and directions.

@@ -9,6 +9,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { format, addDays, startOfDay, endOfDay, isSameDay, differenceInMinutes } from "date-fns";
 import { ar } from "date-fns/locale";
 import { buildWhatsAppLink } from "@/lib/business";
+import BookingOperations from "@/components/BookingOperations";
 
 interface Booking {
   id: string; customer_name: string; customer_phone: string; customer_notes: string | null;
@@ -138,6 +139,7 @@ const CalendarPage = () => {
         </div>
       )}
 
+      {business && <BookingOperations businessId={business.id} />}
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
         <DialogContent className="glass">
           <DialogHeader><DialogTitle>تفاصيل الحجز</DialogTitle></DialogHeader>

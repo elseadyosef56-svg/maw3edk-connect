@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import BookingWaitlist from "@/components/BookingWaitlist";
+import type { AppointmentPassData } from "@/components/AppointmentPass";
 import {
   Loader2, Phone, Clock, Check, Calendar as CalendarIcon, ArrowRight,
   Sparkles, MessageCircle, MapPin, Instagram, Star, Shield, Award,
@@ -19,6 +22,7 @@ import {
 } from "@/lib/business";
 import { LocationMap } from "@/components/LocationMap";
 const BookingSculpture = lazy(() => import("@/components/BookingSculpture"));
+const AppointmentPass = lazy(() => import("@/components/AppointmentPass"));
 
 interface Biz {
   id: string; name: string; slug: string; category: string | null;
@@ -87,6 +91,9 @@ const PublicBooking = () => {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [whatsappLink, setWhatsappLink] = useState<string>("");
+  const [whatsappConsent, setWhatsappConsent] = useState(false);
+  const [passData, setPassData] = useState<AppointmentPassData | null>(null);
+  const [slotsError, setSlotsError] = useState(false);
 
   const cfg = useMemo(() => getCategoryConfig(biz?.category), [biz?.category]);
   const ActivityIcon = ({ clinic: Stethoscope, home_bakery: CakeSlice, barbershop: Scissors, salon: Scissors, beauty_center: Gem, spa: Flower2, company: Building2, resort: Hotel } as Record<string, typeof Stethoscope>)[biz?.category || ""] || CalendarCheck;
@@ -115,6 +122,7 @@ const PublicBooking = () => {
     if (!biz || !employee || !date) return;
     let cancelled = false;
     setSlotsLoading(true);
+    setSlotsError(false);
     setBookings([]);
     (async () => {
       const start = startOfDay(date).toISOString();
@@ -123,7 +131,7 @@ const PublicBooking = () => {
         _business_id: biz.id, _employee_id: employee.id, _from: start, _to: end,
       });
       if (cancelled) return;
-      if (error) { toast.error("تعذّر تحميل الأوقات؛ حاول اختيار اليوم من جديد."); return; }
+      if (error) { setSlotsLoading(false); setSlotsError(true); toast.error("تعذّر تحميل الأوقات؛ حاول اختيار اليوم من جديد."); return; }
       setBookings(data || []);
       setSlotsLoading(false);
     })();
@@ -195,6 +203,7 @@ const PublicBooking = () => {
       payment_method: biz.deposit_enabled ? paymentMethod : null,
       deposit_amount: depositAmount,
       payment_proof_url: proofUrl,
+      whatsapp_consent: whatsappConsent,
     } as any);
     setSubmitting(false);
     if (error) { toast.error(error.message); return; }
@@ -217,6 +226,7 @@ const PublicBooking = () => {
       setWhatsappLink(link);
     }
 
+    setPassData({ businessName: biz.name, customerName: name.trim(), serviceName: service.name, employeeName: employee.name, dateTime: format(slot, "EEEE d MMMM yyyy — HH:mm", { locale: ar }), price: service.price, qrToken, paymentMethod: paymentMethod, depositAmount, latitude: biz.latitude, longitude: biz.longitude });
     setSuccess(qrToken);
   };
 
@@ -239,7 +249,7 @@ const PublicBooking = () => {
   if (success !== null && slot) {
     return (
       <div data-booking-category={biz.category || "service"} className="booking-page min-h-screen grid place-items-center p-4 bg-background">
-        <div className="glass-strong rounded-3xl p-6 sm:p-8 max-w-md w-full text-center animate-slide-up">
+        <div className="max-w-lg w-full text-center animate-slide-up py-6">
           <div className="relative inline-block mb-5">
             <div className="relative w-20 h-20 rounded-full bg-gradient-primary grid place-items-center mx-auto shadow-glow">
               <Check className="w-10 h-10 text-primary-foreground" strokeWidth={3} />
@@ -254,14 +264,10 @@ const PublicBooking = () => {
             الساعة <span className="font-bold text-primary">{format(slot, "HH:mm")}</span>
           </p>
 
-          <div className="p-4 rounded-2xl bg-secondary/60 mb-4 text-right text-sm space-y-2">
-            <div className="flex justify-between"><span className="text-muted-foreground">{cfg.servicesLabel.split(" ")[0]}</span><span className="font-bold">{service?.name}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">{cfg.staffSingular}</span><span className="font-bold">{employee?.name}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">السعر</span><span className="font-bold text-primary">{service?.price} د.ل</span></div>
-          </div>
+          {passData && <Suspense fallback={<Loader2 className="w-6 h-6 animate-spin mx-auto my-5" />}><AppointmentPass data={passData} /></Suspense>}
 
           {whatsappLink && (
-            <Button asChild className="w-full h-12 mb-2">
+            <Button asChild variant="outline" className="w-full h-12 mt-3 mb-2 whitespace-normal">
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="w-5 h-5 ml-2" />
                 إرسال تأكيد للمنشأة عبر واتساب
@@ -286,7 +292,7 @@ const PublicBooking = () => {
         <Suspense fallback={null}><BookingSculpture category={biz.category} /></Suspense>
         <div className="container max-w-5xl px-5 relative booking-header-content">
           <div className="booking-header-copy">
-            <div className="flex items-center gap-2 text-sm mb-6"><span className="libyan-flag" /><Link to="/" className="font-bold">موعدك</Link><span className="opacity-60">/</span><span>{cfg.bookingLabel}</span></div>
+            <div className="flex items-center gap-2 text-sm mb-6"><span className="libyan-flag" /><Link to="/" className="font-bold">موعدك</Link><span className="opacity-60">/</span><Link to="/explore">استكشف المنشآت</Link></div>
             <div className="booking-category-label"><ActivityIcon className="w-4 h-4" /><span>{cfg.label}</span></div>
             <div className="flex items-center gap-3 mb-4">
               {biz.logo_url && <img src={biz.logo_url} alt="" className="w-14 h-14 rounded-lg object-cover border border-current/20" />}
@@ -447,11 +453,12 @@ const PublicBooking = () => {
               })}
             </div>
 
-            {slotsLoading ? <div className="flex items-center justify-center gap-2 py-10 text-muted-foreground"><Loader2 className="w-5 h-5 animate-spin" />جارٍ التحقق من الأوقات…</div> : slots.length === 0 ? (
+            {slotsLoading ? <div className="flex items-center justify-center gap-2 py-10 text-muted-foreground"><Loader2 className="w-5 h-5 animate-spin" />جارٍ التحقق من الأوقات…</div> : slotsError ? <p className="text-center text-sm py-8">تعذر التحقق من المواعيد. اختر يوماً آخر لإعادة المحاولة.</p> : slots.length === 0 ? (
               <div className="text-center py-8 px-4 rounded-2xl bg-secondary/40">
                 <Clock className="w-8 h-8 mx-auto text-muted-foreground mb-2" />
                 <p className="text-sm font-bold">لا أوقات متاحة في هذا اليوم</p>
                 <p className="text-xs text-muted-foreground mt-1">جرب يوماً آخر</p>
+                {service && employee && <BookingWaitlist key={`${employee.id}-${date.toISOString()}`} businessId={biz.id} serviceId={service.id} employeeId={employee.id} date={date} />}
               </div>
             ) : (
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
@@ -537,6 +544,8 @@ const PublicBooking = () => {
                 <Textarea id="booking-notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} placeholder="أي معلومات إضافية..." />
               </div>
             </div>
+
+            <div className="flex items-start gap-3 py-2"><Checkbox id="booking-whatsapp-consent" checked={whatsappConsent} onCheckedChange={v => setWhatsappConsent(v === true)} /><Label htmlFor="booking-whatsapp-consent" className="text-xs leading-relaxed">أوافق على تلقي تأكيد وتذكير لهذا الموعد عبر واتساب (اختياري).</Label></div>
 
             <div className="py-3 text-xs flex items-start gap-2 text-muted-foreground">
               <MessageCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />

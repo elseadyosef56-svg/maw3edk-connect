@@ -15,6 +15,7 @@ import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { AdminAssistant } from "@/components/AdminAssistant";
 import { BOOKING_COMMISSION_PERCENT } from "@/lib/wallet";
+import VerificationManager from "@/components/VerificationManager";
 
 const OWNER_EMAIL = "elseadyosef56@gmail.com";
 
@@ -239,6 +240,7 @@ const AdminPanel = () => {
 
           {/* Businesses with subscription end-date */}
           <TabsContent value="businesses" className="mt-4 space-y-3">
+            <VerificationManager businesses={businesses} />
             {businesses.length === 0 ? (
               <p className="text-center text-white/60 py-12">لا توجد منشآت بعد.</p>
             ) : businesses.map(b => {

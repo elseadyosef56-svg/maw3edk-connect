@@ -25,7 +25,7 @@ export default function Landing() {
       <div className="container h-16 sm:h-20 flex items-center justify-between gap-2">
         <Logo />
         <nav className="hidden lg:flex items-center gap-8 text-sm text-muted-foreground" aria-label="القائمة الرئيسية">
-          <a href="#features" className="hover:text-primary">للأعمال</a><a href="#how" className="hover:text-primary">البداية</a><a href="#pricing" className="hover:text-primary">الاشتراكات</a><a href="#support" className="hover:text-primary">تواصل معنا</a>
+          <Link to="/explore" className="hover:text-primary">استكشف المنشآت</Link><a href="#features" className="hover:text-primary">للأعمال</a><a href="#how" className="hover:text-primary">البداية</a><a href="#pricing" className="hover:text-primary">الاشتراكات</a><a href="#support" className="hover:text-primary">تواصل معنا</a>
         </nav>
         <div className="flex gap-1 sm:gap-3 shrink-0"><Button variant="ghost" asChild className="px-3"><Link to="/auth">دخول</Link></Button><Button asChild className="px-3 sm:px-5"><Link to="/auth">ابدأ مجاناً<ArrowLeft className="hidden sm:block w-4 h-4 mr-2" /></Link></Button></div>
       </div>
@@ -40,7 +40,7 @@ export default function Landing() {
           <h1 className="font-display text-5xl sm:text-6xl font-extrabold leading-tight mb-5">موعدك <span className="text-xl sm:text-2xl font-normal inline-block" dir="ltr">Maw3edk</span></h1>
           <p className="font-display text-2xl sm:text-3xl font-semibold leading-relaxed mb-4">نظّم مواعيدك…<br />وخلّي شغلك يمشي وحده</p>
           <p className="text-base sm:text-lg leading-relaxed max-w-md mb-7 opacity-90">لعيادتك، صالونك، محل الحلويات أو متجرك. تفاصيل شغلك، صور خدماتك وحجوزات زبائنك في مكان واحد.</p>
-          <div className="flex flex-wrap gap-3"><Button size="lg" asChild className="h-12 px-6"><Link to="/auth">ابدأ تجربتك المجانية<ArrowLeft className="w-4 h-4 mr-2" /></Link></Button><Button size="lg" variant="outline" asChild className="hero-secondary h-12 px-6"><a href="#pricing">اختر باقتك</a></Button></div>
+          <div className="flex flex-wrap gap-3"><Button size="lg" asChild className="h-12 px-6"><Link to="/auth">ابدأ تجربتك المجانية<ArrowLeft className="w-4 h-4 mr-2" /></Link></Button><Button size="lg" variant="outline" asChild className="hero-secondary h-12 px-6"><Link to="/explore">استكشف واحجز موعدك</Link></Button></div>
           <p className="flex items-center gap-2 mt-5 text-sm opacity-90"><Check className="w-4 h-4" />3 أيام مجاناً، بدون دفع مسبق</p>
         </div>
       </div>
